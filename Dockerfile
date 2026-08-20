@@ -3,7 +3,7 @@
 # 例：docker buildx build --platform linux/amd64,linux/arm64 -t kklldog/agile_config:latest --push .
 
 # 运行时基础镜像，架构由 buildx 的目标平台自动选择
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.0 AS base
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
 RUN for f in /etc/ssl/openssl.cnf /usr/lib/ssl/openssl.cnf; do \
         if [ -f "$f" ]; then \
             sed -i 's/DEFAULT@SECLEVEL=2/DEFAULT@SECLEVEL=1/g' "$f"; \
@@ -17,7 +17,7 @@ EXPOSE 5000
 FROM --platform=$BUILDPLATFORM node:16 AS ui-build
 WORKDIR /src/AgileConfig.Server.UI/react-ui-antd
 COPY ["src/AgileConfig.Server.UI/react-ui-antd/package.json", "src/AgileConfig.Server.UI/react-ui-antd/package-lock.json", "./"]
-RUN npm ci
+RUN npm install && npm ci
 COPY ["src/AgileConfig.Server.UI/react-ui-antd/.", "./"]
 RUN npm run build
 
