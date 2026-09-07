@@ -15,6 +15,8 @@
 [Dd]ebugPublic/
 [Rr]elease/
 [Rr]eleases/
+!src/AgileConfig.Server.Application/Releases/
+!src/AgileConfig.Server.Application/Releases/**
 x64/
 x86/
 bld/
@@ -271,4 +273,6 @@ __pycache__/
 /src/AgileConfig.Server.Apisite/wwwroot/ui/
 /src/AgileConfig.Server.Apisite/agile_config.db
 /coverage
+/src/AgileConfig.Server.UI/react-ui-antd/playwright-report/
+/src/AgileConfig.Server.UI/react-ui-antd/test-results/
 /AGENTS.md
